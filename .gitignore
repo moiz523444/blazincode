@@ -1,0 +1,9 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+# Figma API dumps / raw exports used while building
+figma-data
+raw-images
+raw-svg

@@ -1,0 +1,83 @@
+.ccards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+/* 895 × 390 card */
+.ccard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+  min-height: 39rem;
+  padding: 5rem;
+  transition: border-color 0.3s ease;
+}
+.ccard:hover {
+  border-color: var(--blue);
+}
+
+.ccard__icon {
+  width: 8rem;
+  height: 8rem;
+  color: var(--blue);
+}
+
+.ccard__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ccard__title {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: clamp(4rem, 3.125vw, 6rem);
+  line-height: 0.8;
+  letter-spacing: -0.033em;
+}
+
+.ccard__desc {
+  max-width: 42rem;
+}
+
+/* big blue pill with the email / phone number (35px) */
+.ccard__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-radius: 6rem;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 3.5rem;
+  line-height: 1.2;
+  transition: background-color 0.25s ease;
+}
+.ccard__pill:hover {
+  background: #000ac4;
+}
+
+@media (max-width: 1023px) {
+  .ccards {
+    grid-template-columns: 1fr;
+  }
+  .ccard {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .ccards {
+    gap: 2.4rem;
+  }
+  .ccard {
+    padding: 3.6rem 2.4rem;
+  }
+  .ccard__pill {
+    font-size: 2.6rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

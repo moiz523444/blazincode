@@ -1,0 +1,99 @@
+/* Shared layout for inner-page sections */
+.psection {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+.psection--tight {
+  gap: 5rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+}
+
+/* About hero — big brand mark above the four highlight tiles */
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rem;
+  width: 64.9rem;
+}
+.brand-panel__mark {
+  width: 29.6rem;
+  height: 36rem;
+}
+.brand-panel__cards {
+  display: flex;
+  gap: 1rem;
+}
+.brand-panel__cards .stat {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Case Studies — 1820 × 1024 showcase banner */
+.cs-banner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1820 / 1024;
+  border-radius: var(--radius-lg);
+  background: #efefef;
+  isolation: isolate;
+}
+.cs-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* portrait video rotated 90° CW: its box is (H × W) of the card, centred, then turned */
+.cs-banner__video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56.2637%; /* 1024 / 1820 → becomes the card's height after rotation */
+  aspect-ratio: 720 / 1280; /* height → card width */
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (max-width: 1279px) {
+  .brand-panel {
+    width: 100%;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 1023px) {
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .psection {
+    gap: 4.8rem;
+  }
+  .psection--tight {
+    gap: 3.6rem;
+  }
+  .stats-row {
+    gap: 1.6rem;
+  }
+  .brand-panel {
+    gap: 4rem;
+  }
+  .brand-panel__mark {
+    width: 18rem;
+    height: auto;
+  }
+  .brand-panel__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}

@@ -1,0 +1,92 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 72.4rem;
+  padding: 13rem 10rem;
+  border-radius: 5rem;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.cta__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 77.8rem;
+  max-width: 50%;
+}
+
+.cta__text {
+  max-width: 64.9rem;
+}
+
+.cta__stats {
+  display: flex;
+  gap: 1rem;
+}
+.cta__stat {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Laptop showcase — 873 × 724, flush to the right edge, plus a soft 20% blurred copy */
+.cta__visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 47.97%;
+}
+.cta__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.cta__glow {
+  opacity: 0.2;
+  filter: blur(4rem);
+}
+
+@media (max-width: 1023px) {
+  .cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8rem 5rem 0;
+    min-height: 0;
+  }
+  .cta__content {
+    max-width: none;
+    width: 100%;
+  }
+  .cta__visual {
+    position: relative;
+    width: calc(100% + 10rem);
+    margin: 4rem -5rem 0;
+    aspect-ratio: 873 / 724;
+  }
+  .cta__visual img {
+    object-position: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta {
+    padding: 5rem 2.4rem 0;
+    border-radius: 3rem;
+  }
+  .cta__visual {
+    width: calc(100% + 4.8rem);
+    margin: 3rem -2.4rem 0;
+  }
+  .cta__stats {
+    flex-wrap: wrap;
+  }
+}

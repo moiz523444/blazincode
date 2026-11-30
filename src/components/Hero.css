@@ -1,0 +1,146 @@
+.hero {
+  padding-top: 5rem; /* header → stage gap */
+}
+
+.hero__stage {
+  position: relative;
+  height: 65.1rem;
+}
+
+.hero__orb {
+  position: absolute;
+  object-fit: contain;
+  /* the orb render has a white background — multiply makes it blend on white */
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+.hero__orb--sm {
+  top: 0.2rem;
+  left: 0;
+  width: 12.6rem;
+  height: 12.6rem;
+}
+.hero__orb--md {
+  top: 0.2rem;
+  right: 0;
+  width: 24rem;
+  height: 24rem;
+}
+
+.hero__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.hero__orb--lg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 65.1rem;
+  height: 65.1rem;
+  margin-left: -32.55rem;
+}
+
+.hero__title {
+  position: relative;
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: clamp(7.2rem, 15.625vw, 30rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-align: center;
+  /* Figma trims the text box, so keep the visual block centred on the orb */
+  text-box: trim-both cap alphabetic;
+}
+
+.hero__label {
+  position: absolute;
+  bottom: 10rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  z-index: 1;
+}
+.hero__label--left { left: 0; }
+.hero__label--right { right: 0; }
+
+/* ---------- Bottom row ---------- */
+
+.hero__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-top: 5rem;
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 64.9rem;
+  max-width: 100%;
+}
+
+.hero__cards {
+  display: flex;
+  gap: 1rem;
+}
+.hero__cards .stat {
+  flex: none;
+  white-space: nowrap;
+}
+
+.hero__text {
+  max-width: 64.9rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1279px) {
+  .hero__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 2rem;
+  }
+  .hero__stage {
+    height: min(118vw, 52rem);
+  }
+  .hero__orb--sm {
+    width: 7rem;
+    height: 7rem;
+  }
+  .hero__orb--md {
+    width: 11rem;
+    height: 11rem;
+  }
+  .hero__orb--lg {
+    width: 84vw;
+    height: 84vw;
+    margin-left: -42vw;
+    top: 10%;
+  }
+  .hero__title {
+    font-size: 23vw;
+    margin-top: 6%;
+  }
+  .hero__label {
+    bottom: 0;
+    font-size: 1.8rem;
+  }
+  .hero__label--right {
+    text-align: right;
+  }
+  .hero__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

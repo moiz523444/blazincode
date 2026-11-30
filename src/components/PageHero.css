@@ -1,0 +1,63 @@
+.phero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rem;
+}
+
+.phero__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100rem;
+  max-width: 60%;
+}
+
+.phero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.phero__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.phero__title {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: clamp(8rem, 10.4167vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.phero__aside {
+  flex: none;
+}
+
+@media (max-width: 1279px) {
+  .phero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .phero__main {
+    max-width: none;
+    width: 100%;
+  }
+  .phero__aside {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .phero__title {
+    font-size: 19vw;
+  }
+  .phero__intro {
+    gap: 3rem;
+  }
+}

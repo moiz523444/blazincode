@@ -1,0 +1,73 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  margin: 0;
+  padding: 10rem 5rem;
+}
+
+.quote__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.quote__stars {
+  display: flex;
+  gap: 1rem;
+  color: var(--black);
+}
+.quote__stars svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.quote__rating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+.quote__rating strong {
+  font-weight: 500;
+}
+
+/* Degular Display Light 70 / 84 */
+.quote__text {
+  max-width: 167.9rem;
+  font-weight: 200;
+  font-size: clamp(3rem, 3.6458vw, 7rem);
+  line-height: 1.2;
+}
+
+.quote__author {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.quote__name {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 3rem;
+  line-height: 0.8;
+}
+.quote__role {
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--grey-700);
+}
+
+@media (max-width: 767px) {
+  .quote {
+    padding: 4.8rem 2.4rem;
+    gap: 3.6rem;
+  }
+  .quote__text {
+    font-size: 3rem;
+  }
+  .quote__name {
+    font-size: 2.6rem;
+  }
+}

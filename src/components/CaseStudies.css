@@ -1,0 +1,132 @@
+.cases__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.cases__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cases__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+.cases__grid--spaced {
+  margin-top: 8rem;
+}
+/* Case Studies page: 9 cards, ~100px between rows */
+.cases__grid--page {
+  row-gap: 5.5rem;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.case__media {
+  overflow: hidden;
+  aspect-ratio: 587 / 394;
+  border-radius: 2rem;
+  background: var(--black);
+}
+.case__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.case:hover .case__media img {
+  transform: scale(1.05);
+}
+
+.case__meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.case__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 42rem;
+}
+
+.case__meta--desc {
+  align-items: center;
+}
+.case__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.case__desc {
+  max-width: 45rem;
+}
+.case__meta--desc .case__text {
+  max-width: 48rem;
+}
+
+.case__title {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.033em;
+}
+
+.case__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid var(--grey-400);
+  border-radius: 50%;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.case__arrow svg {
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.3s ease;
+}
+.case:hover .case__arrow {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+.case:hover .case__arrow svg {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1023px) {
+  .cases__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cases__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .cases__grid {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+  .cases__grid--spaced {
+    margin-top: 5rem;
+  }
+  .case__title {
+    font-size: 2.6rem;
+  }
+}

@@ -1,0 +1,53 @@
+.about {
+  display: grid;
+  /* left column = 617 / 1820 of the content width */
+  grid-template-columns: 33.9% 1fr;
+  grid-template-areas:
+    'title .'
+    'orb   content';
+}
+
+.about__title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: clamp(5.6rem, 6.25vw, 12rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.about__orb {
+  grid-area: orb;
+  align-self: end;
+  width: 40rem;
+  max-width: 90%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* orb render has a white background */
+  pointer-events: none;
+}
+
+.about__content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+@media (max-width: 1023px) {
+  .about {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'content'
+      'orb';
+    row-gap: 4rem;
+  }
+  .about__orb {
+    justify-self: center;
+    width: 30rem;
+  }
+}

@@ -1,0 +1,206 @@
+/* Reuses .field / .field__label from Contact.css (imported in ProjectForm.jsx) */
+
+.pform__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.pform__fields--lg {
+  gap: 5rem;
+}
+
+.pform__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+/* Contact page fields: white with a grey outline instead of the grey fill */
+.field--outline {
+  min-height: 8.4rem;
+  background: var(--white);
+  border: 1px solid var(--grey-400);
+}
+.field--outline:focus-within {
+  border-color: var(--blue);
+  box-shadow: none;
+}
+
+.pform__submit {
+  width: 100%;
+  border-radius: 10rem;
+}
+.pform__submit span {
+  font-weight: 600;
+}
+
+/* ---------- Service chips (multi-select) ---------- */
+
+.pform__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 122rem; /* 1153px in Figma — a little slack for the fallback font */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--grey-400);
+  border-radius: 3rem;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  text-transform: capitalize;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--blue);
+}
+.chip.is-on {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+/* ---------- Labelled groups ---------- */
+
+.pform__group {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.pform__label {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.033em;
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+.select::after {
+  /* chevron (17 × 11 in Figma) */
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-right: 2px solid var(--grey-400);
+  border-bottom: 2px solid var(--grey-400);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.select select,
+.pform__textarea {
+  width: 100%;
+  padding: 3rem 2rem;
+  border: 1px solid var(--grey-400);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  outline: 0;
+  transition: border-color 0.2s ease;
+}
+.select select {
+  appearance: none;
+  padding-right: 6rem;
+  cursor: pointer;
+}
+.select select.is-empty,
+.pform__textarea::placeholder {
+  color: var(--grey-400);
+}
+.select select option {
+  color: var(--black);
+}
+.select select:focus,
+.pform__textarea:focus {
+  border-color: var(--blue);
+}
+
+.pform__textarea {
+  min-height: 24.8rem;
+  resize: vertical;
+  line-height: 1.3;
+}
+
+/* round "I agree" checkbox */
+.consent {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  cursor: pointer;
+}
+.consent input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.consent__box {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.consent input:checked + .consent__box {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 3px var(--white);
+}
+.consent input:focus-visible + .consent__box {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.pform__sent {
+  font-size: 1.8rem;
+  color: var(--blue);
+}
+
+@media (max-width: 767px) {
+  .pform__row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .pform__fields {
+    gap: 2rem;
+  }
+  .pform__fields--lg {
+    gap: 3.6rem;
+  }
+  .pform__chips {
+    gap: 1.2rem;
+  }
+  .chip {
+    font-size: 1.8rem;
+  }
+  .pform__label {
+    font-size: 2.4rem;
+  }
+  .select select,
+  .pform__textarea {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}

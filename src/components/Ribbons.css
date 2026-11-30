@@ -1,0 +1,89 @@
+/* Figma: 2200 × 79 bands rotated ±10°, both centred in a 460px-tall strip */
+.ribbons {
+  --band-length: 114.6vw; /* 2200 / 1920 */
+  --band-height: 7.9rem;
+  position: relative;
+  overflow: hidden;
+  /* exact vertical extent of a band rotated 10° */
+  height: calc(var(--band-length) * 0.17365 + var(--band-height) * 0.98481);
+}
+
+.ribbon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--band-length);
+  height: var(--band-height);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--blue);
+  color: var(--white);
+}
+.ribbon--down {
+  transform: translate(-50%, -50%) rotate(10deg);
+}
+.ribbon--up {
+  transform: translate(-50%, -50%) rotate(-10deg);
+}
+
+.ribbon__track {
+  display: flex;
+  width: max-content;
+  animation: ribbon-scroll 40s linear infinite;
+}
+.ribbon--up .ribbon__track {
+  animation-direction: reverse;
+}
+
+.ribbon__list {
+  display: flex;
+  flex: none;
+  gap: 17rem;
+  padding-right: 17rem;
+}
+.ribbon__list li {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.067em;
+  white-space: nowrap;
+}
+
+@keyframes ribbon-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ribbons__orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 39.5rem;
+  max-width: 34vw;
+  aspect-ratio: 1;
+  margin: calc(-39.5rem / 2) 0 0 calc(-39.5rem / 2);
+  object-fit: contain;
+  mix-blend-mode: darken; /* Figma blend mode on the orb */
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .ribbons {
+    --band-length: 130vw;
+    --band-height: 5.6rem;
+  }
+  .ribbon__list {
+    gap: 6rem;
+    padding-right: 6rem;
+  }
+  .ribbon__list li {
+    font-size: 2rem;
+  }
+  .ribbons__orb {
+    width: 34vw;
+    margin: -17vw 0 0 -17vw;
+  }
+}

@@ -1,0 +1,165 @@
+.services__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rem;
+}
+
+.services__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 83.8rem;
+  max-width: 100%;
+}
+
+.services__list--spaced {
+  margin-top: 8rem;
+}
+
+/* One row = 204px tall in Figma; hover fills it blue from the centre circle */
+.service {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  min-height: 20.4rem;
+  padding: 5rem;
+  background: var(--white);
+  border: 1px solid var(--grey-400);
+  transition: color 0.35s ease;
+}
+.service + .service {
+  margin-top: -1px;
+}
+.service::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 12rem;
+  height: 12rem;
+  margin: -6rem 0 0 -6rem;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.service:hover {
+  color: var(--white);
+}
+.service:hover::before {
+  transform: scale(16);
+}
+
+.service__name {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.service__num {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 2rem;
+  line-height: 0.9;
+  color: var(--grey-400);
+  transition: color 0.35s ease;
+}
+.service:hover .service__num {
+  color: var(--white);
+}
+
+.service__title {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 2.6042vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.service__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  /* 647px in Figma — allowed to grow a little so the tags stay on one line */
+  min-width: 64.7rem;
+  flex: none;
+  max-width: 55%;
+}
+
+.service__desc {
+  max-width: 60rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+/* Services page: 84px-tall content, 427–436px right column */
+.services__list--compact .service__body {
+  min-width: 43.6rem;
+  max-width: 46rem;
+}
+.services__list--compact .service__desc {
+  max-width: none;
+}
+
+.service__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.service__tags .pill {
+  transition: border-color 0.35s ease;
+}
+.service:hover .pill {
+  border-color: var(--white);
+}
+
+@media (max-width: 1023px) {
+  .services__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+  .service {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+    padding: 3.6rem 3rem;
+  }
+  .service__body,
+  .services__list--compact .service__body {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .services__list--spaced {
+    margin-top: 5rem;
+  }
+  .service {
+    padding: 3rem 2rem;
+  }
+  .service__name {
+    gap: 2rem;
+    align-items: baseline;
+  }
+  .service__title {
+    font-size: 3.2rem;
+    line-height: 1;
+  }
+  .service__desc {
+    font-size: 1.7rem;
+  }
+  .service__tags .pill {
+    font-size: 1.6rem;
+  }
+}

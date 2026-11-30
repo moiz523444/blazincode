@@ -1,0 +1,149 @@
+.footer {
+  margin-top: var(--section-gap);
+  background: var(--black);
+  color: var(--white);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-top: 10rem;
+  padding-bottom: 3rem;
+}
+
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 43.1rem;
+}
+
+.footer__logo {
+  width: 43.1rem;
+  height: auto;
+}
+
+.footer__about {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer__tagline,
+.footer__heading {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.033em;
+}
+
+.footer__desc {
+  max-width: 40.2rem;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer__link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+.footer__link svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  transition: transform 0.25s ease;
+}
+.footer__link:hover {
+  color: #7d84ff;
+}
+.footer__link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 1279px) {
+  .footer__top {
+    flex-wrap: wrap;
+    row-gap: 6rem;
+  }
+  .footer__brand {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer__inner {
+    padding-top: 6rem;
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem 2rem;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .footer__logo {
+    width: 30rem;
+  }
+  .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer__tagline,
+  .footer__heading {
+    font-size: 2.6rem;
+  }
+  .footer__link,
+  .footer__contact {
+    font-size: 1.8rem;
+  }
+  .footer__links {
+    gap: 2.2rem;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 1.6rem;
+  }
+}
