@@ -46,6 +46,23 @@
   object-fit: cover;
 }
 
+/* no photo yet → initials on a soft blue disc */
+.member__photo--initials {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #eef0ff, #d9dcff);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-size: 6.4rem;
+  letter-spacing: -0.04em;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.member:hover .member__photo--initials {
+  background: var(--blue);
+  color: var(--white);
+}
+
 .member__id {
   display: flex;
   flex-direction: column;

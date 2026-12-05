@@ -1,7 +1,7 @@
 import logo from '../assets/icons/logo-light.svg';
 import SmartLink from './SmartLink';
 import { ArrowUpRight } from './Icons';
-import { footerColumns } from '../data/content';
+import { contactEmail, contactPhone, footerColumns, mapsUrl, officeAddress } from '../data/content';
 import './Footer.css';
 
 export default function Footer() {
@@ -18,12 +18,33 @@ export default function Footer() {
                 build meaningful digital experiences for ambitious brands worldwide.
               </p>
             </div>
-            {/* TODO: replace the placeholders with real contact details */}
             <ul className="footer__contact">
-              <li className="trim">Official Business Email</li>
-              <li className="trim">Business Contact Number</li>
-              <li className="trim">www.blazincode.com</li>
-              <li className="trim">address@blazincode.com</li>
+              <li>
+                <a href={`mailto:${contactEmail}`} className="footer__link">
+                  <span className="trim">{contactEmail}</span>
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${contactPhone.tel}`} className="footer__link">
+                  <span className="trim">{contactPhone.display}</span>
+                </a>
+              </li>
+              {/* <li>
+                <a href="https://www.blazincode.com" className="footer__link">
+                  <span className="trim">www.blazincode.com</span>
+                </a>
+              </li> */}
+              <li>
+                <a href={mapsUrl} target="_blank" rel="noreferrer" className="footer__link footer__address">
+                  <span>
+                    {officeAddress.lines.map((line) => (
+                      <span key={line} className="footer__address-line">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -46,7 +67,9 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} Blazin Code. All rights reserved.</p>
-          <p>Location will be here</p>
+          <a href={mapsUrl} target="_blank" rel="noreferrer" className="footer__location">
+            {officeAddress.oneLine}
+          </a>
         </div>
       </div>
     </footer>

@@ -1,38 +1,56 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Star } from './Icons';
 import { testimonials } from '../data/content';
+import { prefersReducedMotion } from '../premium/scroll';
 import './Testimonials.css';
 
-function useVisibleCount() {
-  const get = () => {
-    if (typeof window === 'undefined') return 3;
-    if (window.matchMedia('(min-width: 1024px)').matches) return 3;
-    if (window.matchMedia('(min-width: 768px)').matches) return 2;
-    return 1;
-  };
-  const [count, setCount] = useState(get);
-  useEffect(() => {
-    const onResize = () => setCount(get());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return count;
-}
+const INTERVAL = 3000; // auto-advance every 3 seconds
+const CLONES = 3; // copies of the first cards appended for a seamless infinite loop
 
 export default function Testimonials() {
   const total = testimonials.length;
-  const visible = Math.min(useVisibleCount(), total);
-  const [active, setActive] = useState(0);
+  const slides = [...testimonials, ...testimonials.slice(0, CLONES)];
+  const trackRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [offset, setOffset] = useState(0);
 
-  // Auto-rotate (only useful when there are more reviews than visible cards)
+  // slide position = left edge of the target card inside the track
+  const measure = useCallback(() => {
+    const card = trackRef.current?.children[index];
+    setOffset(card ? card.offsetLeft : 0);
+  }, [index]);
+  useLayoutEffect(measure, [measure]);
   useEffect(() => {
-    if (paused || total <= visible) return undefined;
-    const id = setInterval(() => setActive((i) => (i + 1) % total), 6000);
-    return () => clearInterval(id);
-  }, [paused, total, visible]);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure]);
 
-  const shown = Array.from({ length: visible }, (_, i) => testimonials[(active + i) % total]);
+  // auto-play (paused on hover / keyboard focus, when the tab is hidden, or for reduced motion)
+  useEffect(() => {
+    if (paused || prefersReducedMotion()) return undefined;
+    const id = setInterval(() => {
+      if (!document.hidden) setIndex((i) => i + 1);
+    }, INTERVAL);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  // after sliding onto the cloned first card, jump back to the real one without animating
+  const onTransitionEnd = (e) => {
+    if (e.target !== trackRef.current) return;
+    if (index >= total) {
+      setAnimate(false);
+      setIndex(index - total);
+    }
+  };
+  useEffect(() => {
+    if (animate) return undefined;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+    return () => cancelAnimationFrame(id);
+  }, [animate]);
+
+  const active = index % total;
 
   return (
     <section className="testimonials container section" aria-labelledby="testimonials-title">
@@ -47,36 +65,52 @@ export default function Testimonials() {
         className="testimonials__body"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
       >
-        <ul className="testimonials__track" aria-live="polite">
-          {shown.map((t) => (
-            <li key={`${t.name}-${active}`} className="card review">
-              <div className="review__stars" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} />
-                ))}
-              </div>
-              <blockquote className="review__quote">
-                <p>&quot;{t.quote}&quot;</p>
-              </blockquote>
-              <div className="review__author">
-                <p className="review__name">{t.name}</p>
-                <p className="review__role">{t.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="testimonials__viewport">
+          <ul
+            ref={trackRef}
+            className="testimonials__track"
+            style={{
+              transform: `translate3d(${-offset}px, 0, 0)`,
+              transition: animate ? undefined : 'none',
+            }}
+            onTransitionEnd={onTransitionEnd}
+            aria-live={paused ? 'polite' : 'off'}
+          >
+            {slides.map((t, i) => (
+              <li key={i} className="card review" aria-hidden={i >= total || undefined}>
+                <div className="review__stars" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }, (_, s) => (
+                    <Star key={s} />
+                  ))}
+                </div>
+                <blockquote className="review__quote">
+                  <p>&quot;{t.quote}&quot;</p>
+                </blockquote>
+                <div className="review__author">
+                  <p className="review__name">{t.name}</p>
+                  <p className="review__role">{t.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="testimonials__dots" role="tablist" aria-label="Choose testimonial">
           {testimonials.map((t, i) => (
             <button
-              key={t.name}
+              key={i}
               type="button"
               role="tab"
               aria-selected={i === active}
               aria-label={`Show testimonial ${i + 1}`}
               className={`dot ${i === active ? 'is-active' : ''}`}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setAnimate(true);
+                setIndex(i);
+              }}
             />
           ))}
         </div>

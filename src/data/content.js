@@ -1,7 +1,19 @@
 // All homepage copy lives here — edit text without touching components.
 
-export const contactEmail = 'info@blazincode.com';
-export const whatsappUrl = 'https://wa.me/'; // TODO: add the business WhatsApp number, e.g. https://wa.me/923001234567
+// Public email shown on the site
+export const contactEmail = 'support@blazincode.com';
+// Where every form submission / "book a call" request is delivered
+export const salesEmail = 'sales@blazincode.com';
+
+export const contactPhone = { display: '+1 689-259-0038', tel: '+16892590038' };
+
+export const officeAddress = {
+  lines: ['97 Savanna Palms BLVD', 'Orlando, FL 32828', 'USA'],
+  oneLine: '97 Savanna Palms BLVD, Orlando, FL 32828, USA',
+};
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress.oneLine)}`;
+// WhatsApp chat with the business number (wa.me needs digits only, no "+")
+export const whatsappUrl = `https://wa.me/${contactPhone.tel.replace(/\D/g, '')}`;
 
 // "/page" = route, "/page#id" = section on another page, "#id" = section on the current page
 export const navLinks = [
@@ -13,8 +25,7 @@ export const navLinks = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
-// Full-screen menu: same links minus "Our Work" (it duplicates Case Studies).
-// The footer's Quick Links still use navLinks, as in the Figma.
+// Menu + footer Quick Links: same links minus "Our Work" (it duplicates Case Studies).
 export const menuLinks = navLinks.filter((link) => link.label !== 'Our Work');
 
 export const heroHighlights = [
@@ -83,7 +94,9 @@ export const techTags = [
   'Meta Ads', 'API Integration', 'Google Analytics', 'JavaScript',
 ];
 
-// The Figma design shows 5 pagination dots — add two more entries here to match.
+// ⚠️ PLACEHOLDER REVIEWS — none of these are from real clients (the first three come from the
+// Figma design, the rest are samples). Replace them with genuine client reviews before launch:
+// publishing invented testimonials as real ones is illegal in the US (FTC rules on fake reviews).
 export const testimonials = [
   {
     quote:
@@ -101,6 +114,30 @@ export const testimonials = [
     quote:
       'From the initial concept to final delivery, Blazin Code demonstrated professionalism and creativity. Their team created a visually impressive and user-friendly digital solution that reflected our business goals. We appreciated their collaborative approach and attention to every detail.',
     name: 'Olivia Bennett',
+    role: 'Business Owner',
+  },
+  {
+    quote:
+      'Our new online store launched on time and the results speak for themselves. Blazin Code made the whole process easy to follow and kept us informed at every step, from the first wireframes to launch day.',
+    name: 'Sample Client',
+    role: 'E-Commerce Founder',
+  },
+  {
+    quote:
+      'The mobile app they built for us is fast, intuitive, and our customers love it. The team listened carefully, suggested smart improvements, and delivered a product we are proud to put our name on.',
+    name: 'Sample Client',
+    role: 'Product Manager',
+  },
+  {
+    quote:
+      'Blazin Code gave our brand a fresh, confident identity. The logo, colours, and website now tell one clear story, and we have received great feedback from partners and customers alike.',
+    name: 'Sample Client',
+    role: 'Marketing Lead',
+  },
+  {
+    quote:
+      'Their SEO and digital marketing work brought us steady, qualified leads. They explain everything clearly, report honestly, and always look for the next opportunity to grow our business.',
+    name: 'Sample Client',
     role: 'Business Owner',
   },
 ];
@@ -163,7 +200,7 @@ export const faqs = [
 export const footerColumns = [
   {
     title: 'Quick Links',
-    links: navLinks,
+    links: menuLinks, // same as the menu — no "Our Work" (it duplicated Case Studies)
   },
   {
     title: 'Our Services',
@@ -256,31 +293,44 @@ export const industries = [
 
 export const industryRibbonWords = ['Technology', 'Healthcare', 'Real Estate', 'E-Commerce', 'Hospitality', 'Education', 'Startups'];
 
-// Placeholder names from Figma — replace with real names and add `photo` imports when ready.
+// Leadership team. Add a `photo` (imported image) to show a picture instead of the initials.
+// Bios and tags are drafts written for each role — please review.
 export const team = [
   {
-    name: 'Team Member Name',
-    role: 'Founder & CEO',
+    name: 'Abdullah Ayub',
+    role: 'CEO',
     bio: "Leads the company's vision, strategic direction, and business development, ensuring every project aligns with our commitment to creativity, innovation, and meaningful digital growth.",
-    tags: ['Leadership', 'Strategy', 'Business Growth', 'Innovation', 'Management', 'Brand Vision'],
+    tags: ['Leadership', 'Strategy', 'Business Growth', 'Innovation', 'Brand Vision'],
   },
   {
-    name: 'Team Member Name',
-    role: 'Head of Operations',
+    name: 'Naeem Ahmed',
+    role: 'COO',
     bio: 'Oversees daily operations, project management, and client relationships, ensuring seamless collaboration, efficient workflows, and successful delivery of digital solutions.',
-    tags: ['Operations', 'Project Management', 'Client Relations', 'Planning', 'Sales', 'Team Management'],
+    tags: ['Operations', 'Project Management', 'Client Relations', 'Planning', 'Team Management'],
   },
   {
-    name: 'Team Member Name',
-    role: 'Creative & UI/UX Designer',
-    bio: 'Transforms ideas into distinctive brand identities and intuitive digital experiences through creative direction, visual storytelling, and thoughtful user-centered design.',
-    tags: ['UI/UX Design', 'Figma', 'Branding', 'Web Design', 'Creative Strategy', 'Art Direction', 'Graphic Design', 'Prototyping'],
+    name: 'Michelle Chang',
+    role: 'Director',
+    bio: 'Guides strategic initiatives and key partnerships, aligning teams and resources so every engagement delivers measurable value for our clients.',
+    tags: ['Direction', 'Partnerships', 'Strategy', 'Quality', 'Growth'],
   },
   {
-    name: 'Team Member Name',
-    role: 'Lead Developer',
-    bio: 'Brings creative concepts to life through modern development technologies, building secure, scalable, and high-performing websites, applications, and custom software solutions.',
-    tags: ['Web Development', 'Frontend', 'Backend', 'Web Apps', 'Clean Code', 'API Integration', 'CMS', 'Performance'],
+    name: 'Christine Gonsalves',
+    role: 'Overseas Marketing Manager',
+    bio: 'Drives our international marketing efforts, building brand awareness and meaningful client relationships across global markets.',
+    tags: ['Global Marketing', 'Brand Awareness', 'Campaigns', 'Lead Generation', 'Partnerships'],
+  },
+  {
+    name: 'Abdul Moiz',
+    role: 'CTO',
+    bio: 'Leads our technology and engineering, building secure, scalable, and high-performing websites, applications, and custom software solutions.',
+    tags: ['Engineering', 'Architecture', 'Web Apps', 'Clean Code', 'API Integration', 'Performance'],
+  },
+  {
+    name: 'M. Areeb Saeed',
+    role: 'MD',
+    bio: 'Manages overall business performance and growth, turning company strategy into day-to-day execution and long-term success.',
+    tags: ['Management', 'Business Development', 'Strategy', 'Operations', 'Growth'],
   },
 ];
 
@@ -304,11 +354,11 @@ export const workingMethod = [
 
 /* ======================= Contact page ======================= */
 
-// Details exactly as in the Figma "Contact Us" frame — note the email differs from info@blazincode.com.
 export const contactDetails = {
-  email: 'support@blazin.com',
-  phone: '689-259-0038',
-  address: 'Office 504, 5th Floor, APTC Building, Opp. Millennium Mall, Gulistan-e-Johar, Karachi.',
+  email: contactEmail,
+  phone: contactPhone.display,
+  phoneTel: contactPhone.tel,
+  address: officeAddress.oneLine,
 };
 
 export const projectServiceOptions = [

@@ -60,6 +60,19 @@
   line-height: 1.2;
 }
 
+.footer__address-line {
+  display: block;
+}
+.footer__address {
+  line-height: 1.35;
+}
+.footer__location {
+  transition: color 0.2s ease;
+}
+.footer__location:hover {
+  color: #7d84ff;
+}
+
 .footer__col {
   display: flex;
   flex-direction: column;

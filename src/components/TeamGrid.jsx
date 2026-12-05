@@ -1,6 +1,12 @@
 import { team } from '../data/content';
 import './TeamGrid.css';
 
+// "Abdullah Ayub" → "AA", "M. Areeb Saeed" → "AS" (skips single-letter initials like "M.")
+function initials(name) {
+  const words = name.split(/\s+/).filter((w) => w.replace(/\W/g, '').length > 1);
+  return ((words[0]?.[0] ?? '') + (words[words.length - 1]?.[0] ?? '')).toUpperCase();
+}
+
 export default function TeamGrid() {
   return (
     <ul className="team">
@@ -11,7 +17,9 @@ export default function TeamGrid() {
             {member.photo ? (
               <img src={member.photo} alt={member.name} className="member__photo" loading="lazy" />
             ) : (
-              <span className="member__photo" aria-hidden="true" />
+              <span className="member__photo member__photo--initials" aria-hidden="true">
+                {initials(member.name)}
+              </span>
             )}
             <div className="member__id">
               <h3 className="member__name">{member.name}</h3>

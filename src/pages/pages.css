@@ -87,8 +87,11 @@
   .brand-panel {
     gap: 4rem;
   }
+  .brand-panel {
+    align-items: center;
+  }
   .brand-panel__mark {
-    width: 18rem;
+    width: 16rem;
     height: auto;
   }
   .brand-panel__cards {

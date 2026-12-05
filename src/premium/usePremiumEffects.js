@@ -130,7 +130,14 @@ export function usePremiumEffects(key) {
           document.documentElement.style.setProperty('--hero-p', p.toFixed(4));
         }
 
+        // scroll parallax only on wide layouts — on phones/tablets everything stacks in
+        // one column and a moving image would slide over the text next to it
+        const wide = window.innerWidth >= 1024;
         document.querySelectorAll('[data-speed]').forEach((el) => {
+          if (!wide) {
+            if (el.style.translate) el.style.translate = '';
+            return;
+          }
           const r = el.getBoundingClientRect();
           if (r.bottom < -200 || r.top > vh + 200) return;
           const speed = parseFloat(el.dataset.speed) || 0;

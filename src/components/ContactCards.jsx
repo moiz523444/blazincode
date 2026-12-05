@@ -1,5 +1,5 @@
 import { ArrowUpRight } from './Icons';
-import { contactDetails, contactEmail } from '../data/content';
+import { contactDetails, mapsUrl, salesEmail } from '../data/content';
 import './ContactCards.css';
 
 // Placeholder icons — the Figma icon images couldn't be exported yet (API limit).
@@ -33,7 +33,6 @@ function Icon({ name }) {
   );
 }
 
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactDetails.address)}`;
 
 const cards = [
   {
@@ -48,7 +47,7 @@ const cards = [
     title: 'Call Us',
     text: "Let's connect and discuss your next digital project.",
     pill: contactDetails.phone,
-    href: `tel:${contactDetails.phone.replace(/[^\d+]/g, '')}`,
+    href: `tel:${contactDetails.phoneTel}`,
   },
   {
     icon: 'office',
@@ -63,7 +62,7 @@ const cards = [
     title: 'Book a Meeting',
     text: 'Schedule a free consultation to discuss your business goals and project requirements.',
     button: 'Schedule a Call',
-    href: `mailto:${contactEmail}?subject=${encodeURIComponent('Schedule a free consultation')}`,
+    href: `mailto:${salesEmail}?subject=${encodeURIComponent('Schedule a free consultation')}`,
   },
 ];
 

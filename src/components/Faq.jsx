@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import sphere from '../assets/images/sphere.png';
+import Sphere from './Sphere';
 import avatar1 from '../assets/images/avatar-1.webp';
 import avatar2 from '../assets/images/avatar-2.webp';
 import avatar3 from '../assets/images/avatar-3.webp';
@@ -44,7 +44,7 @@ export default function Faq({ items = faqs }) {
           </div>
 
           <div className="faq__orb-wrap" aria-hidden="true">
-            <img src={sphere} alt="" className="faq__orb orb-spin" loading="lazy" />
+            <Sphere className="faq__orb" />
           </div>
         </aside>
 

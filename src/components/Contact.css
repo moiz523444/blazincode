@@ -128,9 +128,27 @@
   font-weight: 600;
 }
 
-.contact__sent {
+.contact__sent,
+.pform__sent {
   font-size: 1.8rem;
   color: var(--blue);
+}
+.contact__sent:empty,
+.pform__sent:empty {
+  display: none;
+}
+.contact__sent.is-error,
+.pform__sent.is-error {
+  color: #d1001f;
+}
+.contact__sent a,
+.pform__sent a {
+  text-decoration: underline;
+}
+.contact__submit:disabled,
+.pform__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 @media (max-width: 1023px) {

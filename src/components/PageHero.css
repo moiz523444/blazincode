@@ -56,6 +56,8 @@
 @media (max-width: 767px) {
   .phero__title {
     font-size: 19vw;
+    /* long titles ("Case Studies") wrap onto two lines instead of overflowing */
+    white-space: normal;
   }
   .phero__intro {
     gap: 3rem;

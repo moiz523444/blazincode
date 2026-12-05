@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { prefersReducedMotion } from './scroll';
 
 // Two-part cursor: a precise dot + a lagging ring that grows over interactive elements
@@ -76,12 +77,15 @@ export default function Cursor() {
     };
   }, []);
 
-  return (
+  // Rendered straight into <body> so it sits above everything — including the full-screen
+  // menu, which is also portalled to <body> (inside .page it ended up underneath the menu).
+  return createPortal(
     <div ref={cursorRoot} className="cursor" aria-hidden="true">
       <div ref={ring} className="cursor__ring">
         <span ref={label} className="cursor__label" />
       </div>
       <div ref={dot} className="cursor__dot" />
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -68,7 +68,9 @@ export default function Layout() {
         <span />
       </div>
       <Header />
-      <div className="header-spacer" aria-hidden="true" />
+      {/* room for the fixed header is padding *inside* <main> (see premium.css), so the
+          page's own white surface covers it — a separate transparent spacer let the
+          sticky footer show through as a black bar on short screens */}
       <main key={pathname} className={firstRender.current ? '' : 'page-enter'}>
         <Outlet />
       </main>

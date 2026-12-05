@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import SectionHeading from './SectionHeading';
 import { ArrowUpRight } from './Icons';
-import { budgetOptions, contactEmail, projectServiceOptions, timelineOptions } from '../data/content';
+import { budgetOptions, projectServiceOptions, salesEmail, timelineOptions } from '../data/content';
+import { sendForm } from '../lib/sendForm';
 import './Contact.css';
 import './ProjectForm.css';
 
@@ -22,7 +23,8 @@ const initial = {
 // check guides the visitor to anything still missing in the other block.
 export default function ProjectForm() {
   const [form, setForm] = useState(initial);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [honey, setHoney] = useState('');
 
   const update = (e) => {
     const { name, value, type, checked } = e.target;
@@ -35,31 +37,36 @@ export default function ProjectForm() {
       services: form.services.includes(s) ? form.services.filter((x) => x !== s) : [...form.services, s],
     });
 
-  // No backend yet: opens the visitor's email app with everything pre-filled.
-  const submit = (e) => {
+  // Sends everything straight to sales@blazincode.com (see lib/sendForm.js)
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = `Project inquiry from ${form.name}`;
-    const body = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone}`,
-      '',
-      `Details: ${form.details}`,
-      '',
-      `Services: ${form.services.join(', ') || '-'}`,
-      `Budget: ${form.budget || '-'}`,
-      `Timeline: ${form.timeline || '-'}`,
-      '',
-      `Project: ${form.project}`,
-    ].join('\n');
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setForm(initial);
+    setStatus('sending');
+    try {
+      await sendForm(
+        `New project inquiry from ${form.name}`,
+        {
+          Name: form.name,
+          email: form.email,
+          Phone: form.phone,
+          'About Them': form.details,
+          'Services Needed': form.services.join(', ') || '-',
+          Budget: form.budget || '-',
+          Timeline: form.timeline || '-',
+          'Project Description': form.project,
+          'Agreed To Privacy Policy': form.consent ? 'Yes' : 'No',
+        },
+        honey,
+      );
+      setStatus('sent');
+      setForm(initial);
+    } catch {
+      setStatus('error');
+    }
   };
 
   const submitButton = (
-    <button type="submit" className="btn btn--primary pform__submit">
-      <span>Submit Inquiry</span>
+    <button type="submit" className="btn btn--primary pform__submit" disabled={status === 'sending'}>
+      <span>{status === 'sending' ? 'Sending…' : 'Submit Inquiry'}</span>
       <ArrowUpRight />
     </button>
   );
@@ -174,11 +181,26 @@ export default function ProjectForm() {
           </div>
 
           {submitButton}
-          {sent && (
-            <p className="pform__sent" role="status">
-              Thank you! Your email app should open with your inquiry ready to send.
-            </p>
-          )}
+          {/* honeypot: hidden from people, bots fill it in */}
+          <input
+            type="text"
+            name="_honey"
+            value={honey}
+            onChange={(e) => setHoney(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            className="sr-only"
+            aria-hidden="true"
+          />
+          <p className={`pform__sent ${status === 'error' ? 'is-error' : ''}`} role="status" aria-live="polite">
+            {status === 'sent' && "Thank you! Your project details have been sent — we'll get back to you shortly."}
+            {status === 'error' && (
+              <>
+                Sorry, something went wrong. Please try again or email us at{' '}
+                <a href={`mailto:${salesEmail}`}>{salesEmail}</a>.
+              </>
+            )}
+          </p>
         </div>
       </section>
     </form>

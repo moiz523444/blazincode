@@ -1,4 +1,4 @@
-import sphere from '../assets/images/sphere.png';
+import Sphere from './Sphere';
 import './Ribbons.css';
 
 function Band({ words, direction }) {
@@ -25,7 +25,7 @@ export default function Ribbons({ words, label }) {
     <section className="ribbons section" aria-label={label}>
       <Band words={words} direction="down" />
       <Band words={words} direction="up" />
-      <img src={sphere} alt="" className="ribbons__orb orb-spin" loading="lazy" />
+      <Sphere className="ribbons__orb" />
     </section>
   );
 }

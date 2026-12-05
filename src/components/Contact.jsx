@@ -1,25 +1,39 @@
 import { useState } from 'react';
 import { ArrowUpRight } from './Icons';
-import { contactEmail } from '../data/content';
+import { contactEmail, salesEmail } from '../data/content';
+import { sendForm } from '../lib/sendForm';
 import './Contact.css';
 
 const initial = { name: '', email: '', phone: '', details: '' };
 
 export default function Contact() {
   const [form, setForm] = useState(initial);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [honey, setHoney] = useState('');
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  // No backend yet: opens the visitor's email app with the enquiry pre-filled.
-  // Swap this for an API call (Formspree, EmailJS, your own endpoint…) when ready.
-  const submit = (e) => {
+  // Sends the enquiry straight to sales@blazincode.com (see lib/sendForm.js)
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = `Project inquiry from ${form.name}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nProject details:\n${form.details}`;
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setForm(initial);
+    setStatus('sending');
+    try {
+      await sendForm(
+        `New website inquiry from ${form.name}`,
+        {
+          Name: form.name,
+          email: form.email,
+          Phone: form.phone,
+          'Project Details': form.details,
+          Page: window.location.pathname,
+        },
+        honey,
+      );
+      setStatus('sent');
+      setForm(initial);
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -55,7 +69,7 @@ export default function Contact() {
               detailed proposal. Let us know your preferred communication method and time zone so we can
               connect conveniently.
             </p>
-            <a href={`mailto:${contactEmail}?subject=Book%20a%20call`} className="btn btn--primary">
+            <a href={`mailto:${salesEmail}?subject=Book%20a%20call`} className="btn btn--primary">
               <span>Book A Call</span>
               <ArrowUpRight />
             </a>
@@ -88,15 +102,30 @@ export default function Contact() {
               onChange={update}
             />
           </label>
-          <button type="submit" className="btn btn--primary contact__submit">
-            <span>Submit Inquiry</span>
+          {/* honeypot: hidden from people, bots fill it in */}
+          <input
+            type="text"
+            name="_honey"
+            value={honey}
+            onChange={(e) => setHoney(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            className="sr-only"
+            aria-hidden="true"
+          />
+          <button type="submit" className="btn btn--primary contact__submit" disabled={status === 'sending'}>
+            <span>{status === 'sending' ? 'Sending…' : 'Submit Inquiry'}</span>
             <ArrowUpRight />
           </button>
-          {sent && (
-            <p className="contact__sent" role="status">
-              Thank you! Your email app should open with your inquiry ready to send.
-            </p>
-          )}
+          <p className={`contact__sent ${status === 'error' ? 'is-error' : ''}`} role="status" aria-live="polite">
+            {status === 'sent' && "Thank you! Your inquiry has been sent — we'll get back to you shortly."}
+            {status === 'error' && (
+              <>
+                Sorry, something went wrong. Please try again or email us at{' '}
+                <a href={`mailto:${salesEmail}`}>{salesEmail}</a>.
+              </>
+            )}
+          </p>
         </form>
       </div>
     </section>

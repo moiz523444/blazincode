@@ -99,6 +99,24 @@
 
 /* ---------- Responsive ---------- */
 
+/* tablets: smaller orbs so the corner spheres don't overlap the big one */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero__orb--lg {
+    width: 52rem;
+    height: 52rem;
+    margin-left: -26rem;
+    top: 6.5rem;
+  }
+  .hero__orb--md {
+    width: 15rem;
+    height: 15rem;
+  }
+  .hero__orb--sm {
+    width: 9rem;
+    height: 9rem;
+  }
+}
+
 @media (max-width: 1279px) {
   .hero__bottom {
     flex-direction: column;

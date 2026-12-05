@@ -46,8 +46,9 @@ html.scroll-locked {
 }
 
 /* ---------- Glass header (fixed, hides on scroll down) ---------- */
-.header-spacer {
-  height: var(--header-h);
+/* room for the fixed header — inside <main> so its white surface covers it */
+main {
+  padding-top: var(--header-h);
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -189,34 +190,33 @@ html [data-reveal].cs-banner.is-in {
   }
 }
 
+/* the B only bobs up and down — no tilt, a logo should stay straight */
 html .brand-panel__mark {
   animation:
     orb-in 1.6s var(--ease-out) both var(--ld, 0.2s),
-    float 12s ease-in-out infinite;
+    float-y 6s ease-in-out infinite;
 }
-/* hero spheres: pop in, then spin like wheels — continuously, clockwise */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2rem);
+  }
+}
+/* Sphere video: round mask fitted to the sphere (measured from every frame: centre
+   260 × 256.5, radius ≈ 230 of 512). Removes the white video background on every browser —
+   iOS / Android don't apply mix-blend-mode to <video>, which left white squares. */
+.sphere-video {
+  /* closest-side = 49.2% of the box from this centre → 91.3% of it ≈ the 44.9% sphere radius */
+  -webkit-mask-image: radial-gradient(circle closest-side at 50.8% 50.1%, #000 90.5%, transparent 92.5%);
+  mask-image: radial-gradient(circle closest-side at 50.8% 50.1%, #000 90.5%, transparent 92.5%);
+}
+
+/* hero spheres pop in; the turning itself comes from the 3D sphere video (Sphere.jsx) */
 html .hero__orb {
-  animation:
-    orb-in 1.6s var(--ease-out) both var(--ld, 0.2s),
-    orb-spin 24s linear infinite;
-}
-html .hero__orb--md {
-  animation-duration: 1.6s, 16s;
-}
-html .hero__orb--sm {
-  animation-duration: 1.6s, 12s;
-}
-/* every other sphere on the site spins the same way */
-html .orb-spin {
-  animation: orb-spin 24s linear infinite;
-}
-@keyframes orb-spin {
-  from {
-    rotate: 0deg;
-  }
-  to {
-    rotate: 360deg;
-  }
+  animation: orb-in 1.6s var(--ease-out) both var(--ld, 0.2s);
 }
 @keyframes orb-in {
   from {
@@ -588,6 +588,12 @@ html .field:focus-within {
 }
 
 /* ---------- Custom cursor (mouse/trackpad only) ---------- */
+/* hide the system arrow while the custom cursor is running (has-cursor is only set on
+   mouse/trackpad devices without reduced motion — touch users keep the default) */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
 .cursor {
   --c: var(--blue);
   --c-soft: rgba(0, 13, 255, 0.1);

@@ -1,4 +1,4 @@
-import sphere from '../assets/images/sphere.png';
+import Sphere from './Sphere';
 import SmartLink from './SmartLink';
 import { ArrowUpRight } from './Icons';
 import './About.css';
@@ -10,7 +10,7 @@ export default function About() {
         About us
       </h2>
 
-      <img src={sphere} alt="" className="about__orb orb-spin" loading="lazy" />
+      <Sphere className="about__orb" />
 
       <div className="about__content">
         <p className="body-lg">

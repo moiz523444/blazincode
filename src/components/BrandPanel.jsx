@@ -1,12 +1,12 @@
-import logoMark from '../assets/icons/logo-mark.svg';
+import BrandMark from './BrandMark';
 import CountUp from '../premium/CountUp';
 import { heroHighlights } from '../data/content';
 
-// Big blue "B" mark above the four highlight tiles (About, Contact, Case Studies heroes).
+// Big interactive blue "B" above the four highlight tiles (Services, About, Contact, Case Studies heroes).
 export default function BrandPanel() {
   return (
     <div className="brand-panel">
-      <img src={logoMark} alt="" className="brand-panel__mark" width="296" height="360" style={{ '--ld': '0.6s' }} />
+      <BrandMark className="brand-panel__mark" style={{ '--ld': '0.6s' }} />
       <ul className="brand-panel__cards">
         {heroHighlights.map((item) => (
           <li key={item.value} className="stat">

@@ -12,31 +12,32 @@
   margin-top: 8rem;
 }
 
-.testimonials__track {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+/* sliding carousel: 3 cards visible on desktop, 2 on tablet, 1 on phones */
+.testimonials__viewport {
+  --visible: 3;
+  --gap: 3rem;
   width: 100%;
+  overflow: hidden;
+  /* room for the hover lift / shadow so it isn't clipped */
+  padding-block: 1.2rem 3rem;
+  margin-block: -1.2rem -3rem;
 }
 
-@keyframes review-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.testimonials__track {
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
 }
 
 .review {
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
   display: flex;
   flex-direction: column;
   gap: 3rem;
   min-height: 39.4rem;
   padding: 5rem 3rem;
-  animation: review-in 0.5s ease both;
 }
 
 .review__stars {
@@ -89,8 +90,8 @@
 }
 
 @media (max-width: 1023px) {
-  .testimonials__track {
-    grid-template-columns: repeat(2, 1fr);
+  .testimonials__viewport {
+    --visible: 2;
   }
 }
 
@@ -99,8 +100,9 @@
     gap: 4rem;
     margin-top: 5rem;
   }
-  .testimonials__track {
-    grid-template-columns: 1fr;
+  .testimonials__viewport {
+    --visible: 1;
+    --gap: 1.6rem;
   }
   .review {
     min-height: 0;

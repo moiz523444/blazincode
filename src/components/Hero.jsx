@@ -1,4 +1,4 @@
-import sphere from '../assets/images/sphere.png';
+import Sphere from './Sphere';
 import ActionLinks from './ActionLinks';
 import SplitText from '../premium/SplitText';
 import CountUp from '../premium/CountUp';
@@ -9,9 +9,9 @@ export default function Hero() {
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <div className="hero__stage">
-        {/* spheres spin continuously like wheels (see .hero__orb in premium.css) */}
-        <img src={sphere} alt="" className="hero__orb hero__orb--sm" style={{ '--ld': '0.5s' }} />
-        <img src={sphere} alt="" className="hero__orb hero__orb--md" style={{ '--ld': '0.65s' }} />
+        {/* live 3D sphere video (components/Sphere.jsx) */}
+        <Sphere className="hero__orb hero__orb--sm" style={{ '--ld': '0.5s' }} />
+        <Sphere className="hero__orb hero__orb--md" style={{ '--ld': '0.65s' }} />
 
         <p className="hero__label hero__label--left load-in" style={{ '--ld': '0.9s' }}>
           Strategy
@@ -23,7 +23,7 @@ export default function Hero() {
 
         <div className="hero__center">
           <div className="hero__orb-3d">
-            <img src={sphere} alt="" className="hero__orb hero__orb--lg" style={{ '--ld': '0.1s' }} />
+            <Sphere className="hero__orb hero__orb--lg" style={{ '--ld': '0.1s' }} />
           </div>
           <h1 id="hero-title" className="hero__title">
             <SplitText lines={['Blazin', 'Code']} baseDelay={0.2} step={0.05} />

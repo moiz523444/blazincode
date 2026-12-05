@@ -1,4 +1,4 @@
-import sphere from '../assets/images/sphere.png';
+import Sphere from './Sphere';
 import CountUp from '../premium/CountUp';
 import { aboutStats, techTags } from '../data/content';
 import './AboutGrid.css';
@@ -40,7 +40,7 @@ export default function AboutGrid() {
             </p>
           </div>
           <div className="card agrid__specialty">
-            <img src={sphere} alt="" className="agrid__orb orb-spin" loading="lazy" />
+            <Sphere className="agrid__orb" />
             <div className="agrid__specialty-text">
               <p className="eyebrow">Specialty</p>
               <h3 className="agrid__subtitle">3D Experiences on the Web.</h3>

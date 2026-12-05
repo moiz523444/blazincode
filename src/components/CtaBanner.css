@@ -69,11 +69,12 @@
   .cta__visual {
     position: relative;
     width: calc(100% + 10rem);
-    margin: 4rem -5rem 0;
-    aspect-ratio: 873 / 724;
+    margin: 1rem -5rem 0;
+    /* crop the empty blue sky above the laptop */
+    aspect-ratio: 873 / 600;
   }
   .cta__visual img {
-    object-position: center;
+    object-position: 70% 100%;
   }
 }
 
@@ -84,7 +85,12 @@
   }
   .cta__visual {
     width: calc(100% + 4.8rem);
-    margin: 3rem -2.4rem 0;
+    margin: 1rem -2.4rem 0;
+    /* crop the empty blue sky above the laptop */
+    aspect-ratio: 873 / 600;
+  }
+  .cta__visual img {
+    object-position: 70% 100%;
   }
   .cta__stats {
     flex-wrap: wrap;

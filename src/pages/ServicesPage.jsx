@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero';
 import ActionLinks from '../components/ActionLinks';
+import BrandPanel from '../components/BrandPanel';
 import ServiceList from '../components/ServiceList';
 import Ribbons from '../components/Ribbons';
 import SectionHeading from '../components/SectionHeading';
@@ -18,16 +19,17 @@ export default function ServicesPage() {
         eyebrow="What We Do"
         title="Services"
         text="We combine creative thinking, strategic design, and modern technology to deliver digital solutions that help businesses grow. From powerful websites to innovative applications and impactful branding, we build experiences designed to make a difference."
-        aside={
-          <ActionLinks
-            buttons={[
-              { label: 'Explore Our Work', href: '/case-studies' },
-              { label: 'About Us', href: '/about' },
-              { label: 'Get In Touch', href: '#contact' },
-            ]}
-          />
-        }
-      />
+        aside={<BrandPanel />}
+      >
+        <ActionLinks
+          align="start"
+          buttons={[
+            { label: 'Explore Our Work', href: '/case-studies' },
+            { label: 'About Us', href: '/about' },
+            { label: 'Get In Touch', href: '#contact' },
+          ]}
+        />
+      </PageHero>
 
       <section className="container section" aria-label="All services">
         <ServiceList items={servicesPageList} variant="compact" />
